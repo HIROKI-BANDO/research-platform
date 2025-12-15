@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  research_group: one
+  role: MyString
+
+two:
+  user: two
+  research_group: two
+  role: MyString

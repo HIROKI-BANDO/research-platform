@@ -1,0 +1,52 @@
+<%= form_with(model: [@research_group, task], id: "task-form") do |f| %>
+  
+  <% if local_assigns[:title] %>
+    <script>
+      if(document.getElementById('modal-title')) {
+        document.getElementById('modal-title').textContent = "<%= title %>";
+      }
+    </script>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :text, "タスク名", class: "form-label" %>
+    <%= f.text_field :text, class: "form-control", required: true, placeholder: "例: データの収集" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :phase_id, "フェーズ", class: "form-label" %>
+    <%= f.collection_select :phase_id, @research_group.phases, :id, :name, { prompt: "フェーズを選択してください" }, { class: "form-control", required: true } %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :priority, "優先度", class: "form-label" %>
+    <%= f.select :priority, Task.priorities.keys.map { |k| [I18n.t("enums.task.priority.#{k}", default: k), k] }, {}, { class: "form-control" } %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :assignee, "担当者", class: "form-label" %>
+    <%= f.text_field :assignee, class: "form-control", value: task.assignee || current_user.username %>
+  </div>
+
+  <% if task.persisted? %>
+    <div class="form-group">
+      <%= f.label :status, "ステータス", class: "form-label" %>
+      <%= f.select :status, Task.statuses.keys.map { |k| [I18n.t("enums.task.status.#{k}", default: k), k] }, {}, { class: "form-control" } %>
+    </div>
+  <% end %>
+
+  <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.5rem; align-items: center;">
+    <% if task.persisted? %>
+      <%= link_to "削除", research_group_task_path(@research_group, task), 
+          method: :delete,
+          class: "btn btn-outline-danger", 
+          id: "delete-task-btn",
+          data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+    <% else %>
+       <button type="button" class="btn btn-outline-danger" id="delete-task-btn" style="display: none;">削除</button>
+    <% end %>
+
+    <button type="button" class="btn btn-outline" data-action="click->modal#close">キャンセル</button>
+    <%= f.submit "保存", class: "btn btn-primary" %>
+  </div>
+<% end %>

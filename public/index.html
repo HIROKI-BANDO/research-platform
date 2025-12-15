@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>経済学研究管理プラットフォーム (v15 改善版)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="main_app.css">
+    </head>
+<body>
+    <div class="sample-banner" id="sample-banner">
+        <span>サンプルモードで閲覧中</span>
+    </div>
+
+    <div class="app-container">
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-chart-line"></i> <span class="nav-text">経済学研究</span></h2>
+            </div>
+            <ul class="sidebar-menu" role="navigation" aria-label="メインナビゲーション">
+                <li><a href="#" class="nav-link active" data-page="research-home"><i class="fas fa-home"></i> <span class="nav-text">研究ホーム</span></a></li>
+                <li><a href="#" class="nav-link" data-page="research-plan"><i class="fas fa-project-diagram"></i> <span class="nav-text">研究計画</span></a></li>
+                <li><a href="#" class="nav-link" data-page="task-management"><i class="fas fa-tasks"></i> <span class="nav-text">タスク管理</span></a></li>
+                <li><a href="#" class="nav-link" data-page="data-dictionary"><i class="fas fa-database"></i> <span class="nav-text">データ辞書</span></a></li>
+                <li><a href="#" class="nav-link" data-page="research-notes"><i class="fas fa-book"></i> <span class="nav-text">研究メモ</span></a></li>
+            </ul>
+        </div>
+
+        <div class="main-content" id="main-content">
+            <div id="research-home" class="page active">
+                <div class="header">
+                    <div class="header-left">
+                        <button class="menu-toggle" id="menu-toggle-home" aria-label="メニューを開閉"><i class="fas fa-bars"></i></button>
+                        <h1>研究ホーム</h1>
+                    </div>
+                    <div class="auth-buttons" id="auth-buttons-home">
+                        </div>
+                </div>
+
+                <div class="quick-actions">
+                    <div class="quick-action-card" data-page="research-plan" role="button" tabindex="0">
+                        <i class="fas fa-project-diagram"></i>
+                        <h3>研究計画</h3>
+                        <p>ガントチャート<br>フェーズ管理</p>
+                    </div>
+                    <div class="quick-action-card" data-page="task-management" role="button" tabindex="0">
+                        <i class="fas fa-tasks"></i>
+                        <h3>タスク管理</h3>
+                        <p>カンバンボードで進捗追跡</p>
+                    </div>
+                    <div class="quick-action-card" data-page="data-dictionary" role="button" tabindex="0">
+                        <i class="fas fa-database"></i>
+                        <h3>データ辞書</h3>
+                        <p>使用するデータ変数の定義</p>
+                    </div>
+                    <div class="quick-action-card" data-page="research-notes" role="button" tabindex="0">
+                        <i class="fas fa-book"></i>
+                        <h3>研究メモ</h3>
+                        <p>アイデアと分析結果の蓄積</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card fade-in clickable-card" data-detail="progress" role="button" tabindex="0">
+                        <div class="card-header">
+                            <h3>全体進捗</h3>
+                            <div class="card-icon icon-primary">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span id="overall-progress">58% 完了</span>
+                                <span>前週比 +5%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill progress-primary" style="width: 58%"></div>
+                            </div>
+                        </div>
+                        <p style="margin-top: 1rem; color: #757575; font-size: 0.9rem;">目標完了日: 2024年1月31日</p>
+                    </div>
+                    
+                    <div class="dashboard-card fade-in clickable-card" data-detail="tasks" role="button" tabindex="0">
+                        <div class="card-header">
+                            <h3>アクティブタスク</h3>
+                            <div class="card-icon icon-secondary">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                        </div>
+                        <h2 style="font-size: 2.5rem; margin: 1rem 0; color: var(--secondary);" id="active-tasks">12</h2>
+                        <p style="color: #757575; font-size: 0.9rem;">3つが期限間近</p>
+                    </div>
+                    
+                    <div class="dashboard-card fade-in clickable-card" data-detail="variables" role="button" tabindex="0">
+                        <div class="card-header">
+                            <h3>データ変数</h3>
+                            <div class="card-icon icon-accent">
+                                <i class="fas fa-table"></i>
+                            </div>
+                        </div>
+                        <h2 style="font-size: 2.5rem; margin: 1rem 0; color: var(--accent);" id="data-variables-count">5</h2>
+                        <div class="variable-status-summary" id="variable-status-summary">
+                            </div>
+                    </div>
+                    
+                    <div class="dashboard-card fade-in clickable-card" data-detail="collaborators" role="button" tabindex="0">
+                        <div class="card-header">
+                            <h3>共同編集者</h3>
+                            <div class="card-icon icon-success">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <h2 style="font-size: 2.5rem; margin: 1rem 0; color: var(--success);" id="collaborators">5</h2>
+                        <p style="color: #757575; font-size: 0.9rem;">グループメンバー</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card fade-in">
+                    <div class="card-header">
+                        <h3>研究計画概要</h3>
+                        <button class="btn btn-outline" id="view-plan-btn">詳細を見る</button>
+                    </div>
+                    
+                    <div class="timeline-compact" id="research-timeline">
+                        </div>
+                </div>
+            </div>
+
+            <div id="research-plan" class="page">
+                <div class="header">
+                    <div class="header-left">
+                        <button class="menu-toggle" id="menu-toggle-plan" aria-label="メニューを開閉"><i class="fas fa-bars"></i></button>
+                        <h1>研究計画</h1>
+                    </div>
+                    <div class="auth-buttons" id="auth-buttons-plan">
+                        </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <p>研究の全体的な構造（フェーズ）を設計・管理します。各フェーズの順序を変更したり、大まかなタスク（マイルストーン）をリストアップします。</p>
+                    <button class="btn btn-primary" id="add-phase-btn-plan" style="margin-top: 1rem;">
+                        <i class="fas fa-plus"></i> フェーズ追加
+                    </button>
+                    
+                    <div class="gantt-container">
+                        <h3><i class="fas fa-chart-gantt"></i> 研究スケジュール</h3>
+                        <div class="gantt-chart" id="gantt-chart">
+                            </div>
+                    </div>
+
+                    <div class="research-phases" id="research-phases" style="margin-top: 2rem;">
+                        <h3><i class="fas fa-list-check"></i> フェーズ詳細</h3>
+                        </div>
+                </div>
+            </div>
+
+            <div id="task-management" class="page">
+                <div class="header">
+                    <div class="header-left">
+                        <button class="menu-toggle" id="menu-toggle-task" aria-label="メニューを開閉"><i class="fas fa-bars"></i></button>
+                        <h1>タスク管理</h1>
+                    </div>
+                    <div class="auth-buttons" id="auth-buttons-task">
+                        </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <p>日々のタスク進捗をカンバンボードで管理します。タスクを「未着手」から「完了」まで移動させたり、詳細（担当者、優先度）を編集します。</p>
+                    
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="task-search" placeholder="タスク名または担当者で検索...">
+                        </div>
+                        <select class="filter-dropdown" id="priority-filter">
+                            <option value="">すべての優先度</option>
+                            <option value="high">高</option>
+                            <option value="medium">中</option>
+                            <option value="low">低</option>
+                        </select>
+                        <div class="form-group" style="margin-bottom: 0; display: flex; align-items: center;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 500;">
+                                <input type="checkbox" id="toggle-completed-tasks" style="width: auto;">
+                                完了タスクを非表示
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" id="add-task-btn">
+                            <i class="fas fa-plus"></i> タスク追加
+                        </button>
+                    </div>
+                    
+                    <div class="kanban-board" id="kanban-board">
+                        <div class="kanban-column" data-status="not-started">
+                            <h3><i class="fas fa-list"></i> 未着手</h3>
+                            <div class="kanban-cards" id="kanban-not-started">
+                                </div>
+                        </div>
+                        <div class="kanban-column" data-status="in-progress">
+                            <h3><i class="fas fa-spinner"></i> 進行中</h3>
+                            <div class="kanban-cards" id="kanban-in-progress">
+                                </div>
+                        </div>
+                        <div class="kanban-column" data-status="completed">
+                            <h3><i class="fas fa-check"></i> 完了</h3>
+                            <div class="kanban-cards" id="kanban-completed">
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="data-dictionary" class="page">
+                <div class="header">
+                    <div class="header-left">
+                        <button class="menu-toggle" id="menu-toggle-data" aria-label="メニューを開閉"><i class="fas fa-bars"></i></button>
+                        <h1>データ辞書</h1>
+                    </div>
+                    <div class="auth-buttons" id="auth-buttons-data">
+                        </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <p>分析で使用する変数の定義、データソース、算出方法を一元管理します。</p>
+                    
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="variable-search" placeholder="変数名または定義で検索...">
+                        </div>
+                        <select class="filter-dropdown" id="data-source-filter">
+                            <option value="">すべてのデータソース</option>
+                            <option value="内閣府">内閣府</option>
+                            <option value="総務省">総務省</option>
+                            <option value="日本銀行">日本銀行</option>
+                            <option value="財務省">財務省</option>
+                        </select>
+                        <select class="filter-dropdown" id="status-filter">
+                            <option value="">ステータスでフィルター</option>
+                            <option value="complete">完成</option>
+                            <option value="partial">ほぼ完成</option>
+                            <option value="incomplete">情報不足</option>
+                        </select>
+                        <button class="btn btn-primary" id="add-variable-btn">
+                            <i class="fas fa-plus"></i> 変数追加
+                        </button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="data-table" id="variables-table">
+                            <thead>
+                                <tr>
+                                    <th>変数名</th>
+                                    <th>定義</th>
+                                    <th>算出方法</th>
+                                    <th>データソース</th>
+                                    <th>URL</th>
+                                    <th>ステータス</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="variables-tbody">
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <div class="data-card-container" id="variables-card-container">
+                        </div>
+                </div>
+            </div>
+
+            <div id="research-notes" class="page">
+                <div class="header">
+                    <div class="header-left">
+                        <button class="menu-toggle" id="menu-toggle-method" aria-label="メニューを開閉"><i class="fas fa-bars"></i></button>
+                        <h1>研究メモ</h1>
+                    </div>
+                    <div class="auth-buttons" id="auth-buttons-method">
+                        </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <p>研究に関するメモや気づき、分析結果を共有します。</p>
+                    
+                    <div class="page-tabs">
+                        <button class="page-tab active" data-tab="text-notes"><i class="fas fa-file-alt"></i> テキストメモ</button>
+                        <button class="page-tab" data-tab="analysis-results"><i class="fas fa-chart-bar"></i> 分析結果</button>
+                    </div>
+                    
+                    <div id="text-notes" class="tab-content active">
+                        <div class="search-filter">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="note-search" placeholder="メモのタイトルまたは内容で検索...">
+                            </div>
+                            <select class="filter-dropdown" id="note-tag-filter">
+                                <option value="">すべてのタグ</option>
+                                <option value="文献メモ">文献メモ</option>
+                                <option value="データ気づき">データ気づき</option>
+                                <option value="分析アイデア">分析アイデア</option>
+                            </select>
+                            <button class="btn btn-primary" id="add-note-btn">
+                                <i class="fas fa-plus"></i> メモ追加
+                            </button>
+                        </div>
+                        
+                        <div class="card-grid" id="notes-container">
+                            </div>
+                    </div>
+                    
+                    <div id="analysis-results" class="tab-content">
+                        <div class="search-filter">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="analysis-search" placeholder="分析タイトルまたは考察で検索...">
+                            </div>
+                            <select class="filter-dropdown" id="analysis-tag-filter">
+                                <option value="">すべてのタグ</option>
+                                <option value="回帰分析">回帰分析</option>
+                                <option value="相関行列">相関行列</option>
+                            </select>
+                            <button class="btn btn-primary" id="add-analysis-btn">
+                                <i class="fas fa-plus"></i> 分析結果追加
+                            </button>
+                        </div>
+                        
+                        <div class="card-grid" id="analysis-results-container">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="auth-modal-title">ログイン / 新規登録</h2>
+                <button class="modal-close-icon js-modal-close" aria-label="閉じる">&times;</button>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">ログイン</button>
+                <button class="auth-tab" data-tab="register">新規登録</button>
+            </div>
+            
+            <form id="login-form" class="auth-form active">
+                <p class="error-message" id="login-error" role="alert"></p>
+                
+                <div class="form-group">
+                    <label for="login-username">ユーザー名</label>
+                    <input type="text" id="login-username" class="form-control" placeholder="ユーザー名を入力" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-group">研究グループ</label>
+                    <select id="login-group" class="form-control" required>
+                        <option value="">グループを選択</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">グループパスワード</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="パスワードを入力" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">ログイン</button>
+            </form>
+            
+            <form id="register-form" class="auth-form">
+                <p class="error-message" id="register-error" role="alert"></p>
+                
+                <div class="form-group">
+                    <label for="register-username">ユーザー名</label>
+                    <input type="text" id="register-username" class="form-control" placeholder="ユーザー名を入力" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-group">研究グループ名</label>
+                    <input type="text" id="register-group" class="form-control" placeholder="新しいグループ名を入力" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">グループパスワード</label>
+                    <input type="password" id="register-password" class="form-control" placeholder="パスワードを入力" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password-confirm">パスワード確認</label>
+                    <input type="password" id="register-password-confirm" class="form-control" placeholder="パスワードを再入力" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">新規登録</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="task-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="task-modal-title">タスク追加</h2>
+                <button class="modal-close-icon js-modal-close" aria-label="閉じる">&times;</button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <input type="hidden" id="task-phase-id">
+                
+                <div class="form-group">
+                    <label for="task-text">タスク名</label>
+                    <input type="text" id="task-text" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="task-phase-select">フェーズ</label>
+                    <select id="task-phase-select" class="form-control" required>
+                        </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="task-assignee-select">担当者</label>
+                    <select id="task-assignee-select" class="form-control" required>
+                        </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="task-priority-select">優先度</label>
+                    <select id="task-priority-select" class="form-control" required>
+                        <option value="medium">中</option>
+                        <option value="high">高</option>
+                        <option value="low">低</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-status-select">ステータス</label>
+                    <select id="task-status-select" class="form-control" required>
+                        <option value="not-started">未着手</option>
+                        <option value="in-progress">進行中</option>
+                        <option value="completed">完了</option>
+                    </select>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <button type="button" class="btn btn-outline js-modal-close">キャンセル</button>
+                    <button type="button" class="btn btn-outline-danger" id="delete-task-btn" style="margin-left: auto; display: none;">削除</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <div id="phase-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="phase-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="phase-modal-title">フェーズ追加</h2>
+                <button class="modal-close-icon js-modal-close" aria-label="閉じる">&times;</button>
+            </div>
+            <form id="phase-form">
+                <input type="hidden" id="phase-id">
+                <div class="form-group">
+                    <label for="phase-name">フェーズ名</label>
+                    <input type="text" id="phase-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="phase-description">目的</label>
+                    <textarea id="phase-description" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="phase-start">開始日</label>
+                    <input type="date" id="phase-start" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="phase-end">終了予定日</label>
+                    <input type="date" id="phase-end" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label>担当者（複数選択可）</label>
+                    <div class="multiselect-container" id="phase-owners-container">
+                        </div>
+                </div>
+
+                <div class="form-group">
+                    <label>進捗チェックリスト（タスク）</label>
+                    <div id="phase-milestones">
+                        </div>
+                    <button type="button" class="btn btn-outline" id="add-milestone-item" style="margin-top: 0.5rem;">タスクを追加</button>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <button type="button" class="btn btn-outline js-modal-close">キャンセル</button>
+                    <button type="button" class="btn btn-outline-danger" id="delete-phase-btn" style="margin-left: auto; display: none;">削除</button>
+                </div>
+
+                <div class="comment-thread">
+                    <h4><i class="fas fa-comments"></i> コメント</h4>
+                    <div class="comment">
+                        <div class="comment-avatar">佐</div>
+                        <div class="comment-body">
+                            <span class="comment-meta">佐藤花子 (2日前)</span>
+                            <p>このフェーズの開始日、10/1からで問題ないでしょうか？</p>
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-avatar">山</div>
+                        <div class="comment-body">
+                            <span class="comment-meta">山田太郎 (1日前)</span>
+                            <p>@佐藤花子 さん、問題ありません。データ収集タスクの担当をお願いします。</p>
+                        </div>
+                    </div>
+                    <div class="comment-input">
+                        <input type="text" class="form-control" placeholder="コメントを入力...">
+                        <button type="button" class="btn btn-secondary">送信</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="variable-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="variable-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="variable-modal-title">変数追加</h2>
+                <button class="modal-close-icon js-modal-close" aria-label="閉じる">&times;</button>
+            </div>
+            <form id="variable-form">
+                <input type="hidden" id="variable-id">
+                <div class="form-group">
+                    <label for="variable-name">変数名（英語）</label>
+                    <input type="text" id="variable-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="variable-definition">定義</label>
+                    <textarea id="variable-definition" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="variable-calculation">算出方法</label>
+                    <textarea id="variable-calculation" class="form-control" rows="3" placeholder="例: GRP ÷ 総人口（都道府県別）"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="variable-source">データソース</label>
+                    <input type="text" id="variable-source" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="variable-url">URL</label>
+                    <input type="url" id="variable-url" class="form-control" placeholder="https://...">
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <button type="button" class="btn btn-outline js-modal-close">キャンセル</button>
+                    <button type="button" class="btn btn-outline-danger" id="delete-variable-btn" style="margin-left: auto; display: none;">削除</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="note-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="note-modal-title">研究メモ追加</h2>
+                <button class="modal-close-icon js-modal-close" aria-label="閉じる">&times;</button>
+            </div>
+            <form id="note-form">
+                <input type="hidden" id="note-id">
+                <div class="form-group">
+                    <label for="note-title">タイトル</label>
+                    <input type="text" id="note-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="note-content">内容</label>
+                    <textarea id="note-content" class="form-control" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="note-tags">タグ（カンマ区切り）</label>
+                    <input type="text" id="note-tags" class="form-control" placeholder="例: 文献メモ, データ気づき">
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <button type="button" class="btn btn-outline js-modal-close">キャンセル</button>
+                    <button type="button" class="btn btn-outline-danger" id="delete-note-btn" style="margin-left: auto; display: none;">削除</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="analysis-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="analysis-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="analysis-modal-title">分析結果追加</h2>
+                <button class="modal-close-icon js-modal-close" aria-label="閉じる">&times;</button>
+            </div>
+            <form id="analysis-form">
+                <input type="hidden" id="analysis-id">
+                <div class="form-group">
+                    <label for="analysis-title">タイトル</label>
+                    <input type="text" id="analysis-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="analysis-image">分析結果の画像（スクショ）</label>
+                    <input type="file" id="analysis-image" class="form-control" accept="image/*">
+                    <img id="analysis-image-preview" class="image-preview" src="" alt="画像プレビュー">
+                </div>
+                <div class="form-group">
+                    <label for="analysis-content">考察・メモ</label>
+                    <textarea id="analysis-content" class="form-control" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="analysis-tags">タグ（カンマ区切り）</label>
+                    <input type="text" id="analysis-tags" class="form-control" placeholder="例: 回帰分析, 相関行列">
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <button type="button" class="btn btn-outline js-modal-close">キャンセル</button>
+                    <button type="button" class="btn btn-outline-danger" id="delete-analysis-btn" style="margin-left: auto; display: none;">削除</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="detail-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+        <div class="modal-content detail-modal-content">
+            <div class="modal-header">
+                <h2 id="detail-modal-title">詳細情報</h2>
+                <button class="modal-close-icon js-modal-close" aria-label="閉じる">&times;</button>
+            </div>
+            <div id="detail-modal-content">
+                </div>
+        </div>
+    </div>
+    
+    <div id="alert-modal" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="alert-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="alert-modal-title"></h2>
+                <button class="modal-close-icon js-modal-close" aria-label="閉じる">&times;</button>
+            </div>
+            <p id="alert-modal-text"></p>
+            <div style="display: flex; justify-content: flex-end;">
+                <button class="btn btn-primary" id="alert-modal-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="confirm-modal-title">確認</h2>
+                <button class="modal-close-icon js-modal-close" aria-label="閉じる">&times;</button>
+            </div>
+            <p id="confirm-modal-text"></p>
+            <div id="confirm-modal-actions">
+                <button class="btn btn-outline" id="confirm-modal-cancel">キャンセル</button>
+                <button class="btn btn-danger" id="confirm-modal-ok">削除</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sidebar-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 999;"></div>
+
+<script src="sample_mode.js"></script>
+</body>
+</html>

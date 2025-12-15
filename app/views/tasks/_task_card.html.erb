@@ -1,0 +1,20 @@
+<!-- カードをクリックすると editTask (JS) が発火 -->
+<div class="kanban-card" 
+     draggable="true" 
+     data-task-id="<%= task.id %>" 
+     data-action="dragstart->kanban#dragStart dragend->kanban#dragEnd click->kanban#editTask">
+  
+  <h4><%= task.text %></h4>
+  <p><strong>担当:</strong> <%= task.assignee %></p>
+  <p><strong>フェーズ:</strong> <%= task.phase&.name %></p>
+  
+  <% 
+    tag_class = case task.priority
+                when 'high' then 'tag-high'
+                when 'medium' then 'tag-medium'
+                when 'low' then 'tag-low'
+                else 'tag-medium'
+                end
+  %>
+  <span class="tag <%= tag_class %>"><%= task.priority_i18n %></span>
+</div>

@@ -1,0 +1,1042 @@
+/*
+ * This is a manifest file that'll be compiled into application.css, which will include all the files
+ * listed below.
+ *
+ * Any CSS and SCSS file within this directory, lib/assets/stylesheets, or any plugin's
+ * vendor/assets/stylesheets directory can be referenced here using a relative path.
+ *
+ * You're free to add application-wide styles to this file and they'll appear at the bottom of the
+ * compiled file so the styles you add here take precedence over styles defined in any other CSS/SCSS
+ * files in this directory. Styles in this file should be added after the last require_* statement.
+ * It is generally better to create a new file per style scope.
+ *
+ *= require_tree .
+ *= require_self
+ */
+
+/* 以下、メインのスタイル定義 */
+
+/* カラーパレットと変数定義 */
+:root {
+    --primary: #2c3e50;
+    --secondary: #3498db;
+    --accent: #e74c3c;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --light: #ecf0f1;
+    --dark: #34495e;
+    --sidebar-width: 250px;
+    --sidebar-width-collapsed: 60px; 
+    --header-height: 70px;
+}
+
+/* リセットと基本スタイル */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* メインアプリレイアウト */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* サイドバー */
+.sidebar {
+    width: var(--sidebar-width);
+    background: linear-gradient(180deg, var(--primary), var(--dark));
+    color: white;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    transition: width 0.3s ease, left 0.3s ease, transform 0.3s ease; 
+    z-index: 1000;
+    left: 0;
+    transform: translateX(0);
+}
+
+/* デスクトップ用折りたたみ状態 */
+.sidebar.collapsed {
+    width: var(--sidebar-width-collapsed);
+}
+.sidebar.collapsed .nav-text,
+.sidebar.collapsed .sidebar-header h2 .nav-text {
+    display: none;
+}
+.sidebar.collapsed .sidebar-menu i {
+    margin-right: 0;
+}
+.sidebar.collapsed .sidebar-header {
+    padding: 1.5rem 0.5rem;
+}
+
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 1rem 0;
+}
+
+.sidebar-menu li {
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active {
+    background: rgba(255,255,255,0.1);
+    border-left: 4px solid var(--secondary);
+}
+
+.sidebar-menu i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+/* メインコンテンツ */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width); 
+    padding: 2rem;
+    transition: margin-left 0.3s ease;
+}
+
+.main-content.full-width {
+    margin-left: var(--sidebar-width-collapsed);
+}
+
+/* ヘッダー */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header h1 {
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+.menu-toggle {
+    display: block; 
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primary);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+/* ダッシュボードグリッド */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.dashboard-card.clickable-card {
+    cursor: pointer;
+}
+
+.dashboard-card.clickable-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.card-header h3, .card-header h4 {
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.icon-primary { background: var(--primary); }
+.icon-secondary { background: var(--secondary); }
+.icon-accent { background: var(--accent); }
+.icon-success { background: var(--success); }
+
+/* 進捗バー */
+.progress-container { margin: 1rem 0; }
+.progress-info { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+.progress-bar { height: 8px; background-color: #e0e0e0; border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease-in-out; }
+.progress-primary { background-color: var(--primary); }
+.progress-secondary { background-color: var(--secondary); }
+.progress-success { background-color: var(--success); }
+.progress-warning { background-color: var(--warning); }
+
+/* タイムライン */
+.timeline-compact { position: relative; padding-left: 30px; }
+.timeline-compact::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--secondary); }
+.timeline-item-compact { position: relative; margin-bottom: 1.5rem; }
+.timeline-item-compact::before { content: ''; position: absolute; left: -25px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--secondary); border: 3px solid white; box-shadow: 0 0 0 2px var(--secondary); }
+.timeline-content-compact { background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 4px solid var(--secondary); }
+.timeline-phase { font-size: 0.8rem; color: var(--secondary); font-weight: bold; margin-bottom: 0.5rem; }
+
+/* データ辞書テーブル (PC) */
+.table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 1rem; 
+    min-width: 1000px; /* 🚀 修正: 列が増えたので最小幅を少し広げる */
+    table-layout: fixed; 
+}
+.data-table th { 
+    background-color: var(--primary); 
+    color: white; 
+    padding: 12px 10px; /* パディングを少し詰める */
+    text-align: left; 
+    position: sticky; 
+    top: 0; 
+    white-space: nowrap;
+}
+.data-table td { 
+    padding: 12px 10px; 
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top; 
+    word-wrap: break-word; 
+    white-space: normal;
+}
+
+/* 🚀 修正: カラム幅の再配分 (全8列) */
+.data-table th:nth-child(1) { width: 10%; } /* 変数名 */
+.data-table th:nth-child(2) { width: 10%; } /* ステータス */
+.data-table th:nth-child(3) { width: 20%; } /* 定義 (広めに) */
+.data-table th:nth-child(4) { width: 15%; } /* 算出方法 */
+.data-table th:nth-child(5) { width: 10%; } /* 欠損年 (追加) */
+.data-table th:nth-child(6) { width: 12%; } /* ソース (少し広げた) */
+.data-table th:nth-child(7) { width: 6%; }  /* URL (狭く) */
+.data-table th:nth-child(8) { width: 17%; } /* 操作 (ボタン2つ分確保) */
+
+/* 🚀 修正: テキストの折り返し制御 
+   データソース(6番目)を見切れないようにするため、nowrapを解除しました。
+*/
+.data-table td:nth-child(1), /* 変数名 */
+.data-table td:nth-child(2), /* ステータス */
+.data-table td:nth-child(7)  /* URL */
+{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.data-table td:nth-child(3), /* 定義 */
+.data-table td:nth-child(4), /* 算出方法 */
+.data-table td:nth-child(5), /* 欠損年 */
+.data-table td:nth-child(6)  /* ソース */
+{
+    white-space: normal; /* 折り返しを許可して全文表示 */
+    word-break: break-all;
+}
+
+.data-table td:nth-child(8) { /* 操作列 */
+    white-space: nowrap;
+}
+
+/* データ辞書カード（スマホ用） */
+.data-card-container { display: none; }
+.data-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--secondary);
+}
+.data-card h4 { color: var(--primary); margin-bottom: 0.5rem; }
+.data-card p { font-size: 0.9rem; margin-bottom: 0.5rem; }
+.data-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.9rem;
+}
+.data-card-meta .tag { margin: 0; }
+.data-card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* タグ */
+.tag { display: inline-block; padding: 0.3rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+/* 赤: 未着手 */
+.tag-high { background: #ffebee; color: var(--accent); }
+/* 黄: 収集中 */
+.tag-medium { background: #fff3e0; color: var(--warning); }
+/* 緑: 完成 */
+.tag-low { background: #e8f5e9; color: var(--success); }
+/* 🚀 追加: 青: 完成(欠損有) */
+.tag-info { background: #e3f2fd; color: var(--secondary); }
+
+.kanban-card .tag-high,
+.kanban-card .tag-medium,
+.kanban-card .tag-low {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+}
+
+/* 🚀 v14修正: 研究計画ページのタスクにも優先度タグを適用 */
+.milestone-item .tag-high,
+.milestone-item .tag-medium,
+.milestone-item .tag-low {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    margin-left: auto; /* 右寄せ */
+}
+
+
+/* ボタン */
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; font-weight: 500; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--dark); }
+.btn-secondary { background: var(--secondary); color: white; }
+.btn-secondary:hover { background: #2980b9; }
+.btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: white; }
+/* 🚀 v14追加: 削除ボタン */
+.btn-danger { background: var(--accent); color: white; }
+.btn-danger:hover { background: #c0392b; }
+.btn-outline-danger { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+.btn-outline-danger:hover { background: var(--accent); color: white; }
+
+
+/* カードグリッド */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+
+/* 検索とフィルター */
+.search-filter { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.search-box { flex: 1; min-width: 250px; position: relative; }
+.search-box input { width: 100%; padding: 0.8rem 1rem 0.8rem 2.5rem; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 1rem; }
+.search-box i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #757575; }
+.filter-dropdown { padding: 0.8rem 1rem; border: 1px solid #e0e0e0; border-radius: 6px; background: white; min-width: 150px; }
+
+/* モーダル */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; padding: 1rem; }
+.modal-content { background: white; border-radius: 10px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+
+.modal-close-icon { 
+    background: none; 
+    border: none; 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+    color: #757575; 
+    width: 40px; 
+    height: 40px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+/* 🚀 v14追加: アラート/確認モーダル */
+#alert-modal .modal-content, #confirm-modal .modal-content {
+    max-width: 450px;
+    padding-bottom: 1.5rem;
+}
+#alert-modal-text, #confirm-modal-text {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+#confirm-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+
+/* フォーム */
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--dark); }
+.form-control { width: 100%; padding: 0.8rem 1rem; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 1rem; transition: border 0.3s; }
+.form-control:focus { border-color: var(--secondary); outline: none; }
+
+/* チェックリスト */
+.checklist { margin: 1rem 0; }
+.checklist-item { display: flex; align-items: center; margin-bottom: 0.5rem; padding: 0.5rem; border-radius: 4px; transition: background 0.3s; }
+.checklist-item:hover { background: #f5f5f5; }
+.checklist-item input[type="checkbox"] { margin-right: 0.5rem; }
+
+/* ページ非表示 */
+.page { display: none; }
+.page.active { display: block; }
+
+/* クイックアクションカード */
+.quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2rem 0; }
+.quick-action-card { background: white; border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; text-align: center; cursor: pointer; }
+.quick-action-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+.quick-action-card i { font-size: 2rem; margin-bottom: 1rem; color: var(--secondary); }
+.quick-action-card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+
+/* フェーズカード */
+.phase-card { background: white; border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 1.5rem; border-left: 5px solid var(--secondary); }
+.phase-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.phase-status { display: flex; align-items: center; gap: 0.5rem; font-weight: bold; }
+.status-completed { color: var(--success); }
+.status-in-progress { color: var(--secondary); }
+.status-upcoming { color: var(--warning); }
+.status-delayed { color: var(--accent); }
+.phase-meta-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+.milestone-list { margin-top: 1rem; }
+.milestone-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 0.5rem; 
+    margin-bottom: 0.5rem; 
+    padding: 0.5rem; 
+    border-radius: 4px; 
+    background: #f8f9fa;
+    /* 🚀 v15修正: 役割分担のため、計画ページではクリックカーソルをデフォルトに */
+    cursor: default; 
+    transition: background 0.3s;
+}
+.milestone-item:hover {
+    background: #f1f3f5;
+}
+.milestone-item.completed { 
+    background: #e8f5e9; 
+    text-decoration: line-through;
+    color: #757575;
+}
+
+
+/* 詳細モーダル */
+.detail-modal-content { max-width: 800px; }
+.detail-section { margin-bottom: 2rem; }
+.detail-section h3 { margin-bottom: 1rem; color: var(--primary); border-bottom: 1px solid #e0e0e0; padding-bottom: 0.5rem; }
+
+/* マルチセレクト */
+.multiselect-container { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.multiselect-option { display: flex; align-items: center; gap: 0.3rem; }
+
+/* フェーズ順序ボタン */
+.phase-order-controls { display: flex; gap: 0.5rem; margin-left: auto; }
+.order-btn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: #f0f0f0; border: 1px solid #ddd; cursor: pointer; }
+.order-btn:hover { background: #e0e0e0; }
+.order-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 変数ステータス表示 */
+.variable-status-summary { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+.status-item { display: flex; align-items: center; gap: 0.5rem; }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; }
+.status-complete { background: var(--success); }
+.status-partial { background: var(--warning); }
+.status-incomplete { background: var(--accent); }
+
+/* サンプルモード表示 */
+.sample-banner { background: linear-gradient(135deg, var(--warning), #e67e22); color: white; padding: 0.5rem 1rem; text-align: center; font-size: 0.9rem; position: relative; }
+
+/* 認証タブスタイル */
+.auth-tabs { display: flex; margin-bottom: 1.5rem; border-bottom: 1px solid #e0e0e0; }
+.auth-tab { flex: 1; padding: 0.8rem 1rem; background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; transition: all 0.3s; }
+.auth-tab.active { border-bottom-color: var(--secondary); color: var(--secondary); font-weight: bold; }
+.auth-form { display: none; }
+.auth-form.active { display: block; }
+
+/* 🚀 v14追加: 認証エラーメッセージ */
+.error-message {
+    color: var(--accent);
+    background: #ffebee;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.5rem;
+    display: none; /* JSで表示を制御 */
+}
+
+/* 研究メモタブ */
+.page-tabs { display: flex; margin-bottom: 1.5rem; border-bottom: 1px solid #e0e0e0; }
+.page-tab { padding: 0.8rem 1rem; background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; transition: all 0.3s; }
+.page-tab.active { border-bottom-color: var(--secondary); color: var(--secondary); font-weight: bold; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* 分析結果カード */
+.analysis-result-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+}
+.analysis-result-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid #e0e0e0;
+}
+.analysis-result-card h4 { color: var(--primary); margin-bottom: 0.5rem; }
+.analysis-result-card p { margin-bottom: 1rem; }
+.analysis-result-card .tags-container { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* 画像プレビュー */
+.image-preview {
+    max-width: 100%;
+    max-height: 200px;
+    margin-top: 1rem;
+    border-radius: 8px;
+    border: 1px dashed #e0e0e0;
+    display: none;
+}
+
+/* カンバンボード */
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    min-height: 60vh;
+    transition: grid-template-columns 0.3s ease; 
+}
+
+.kanban-column {
+    background: #f4f5f7;
+    border-radius: 8px;
+    padding: 1rem;
+    transition: background 0.3s;
+}
+.kanban-column.drag-over {
+    background: #e0e6ec;
+}
+
+.kanban-column h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary);
+}
+
+.kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 50vh;
+}
+
+.kanban-card {
+    background: white;
+    border-radius: 6px;
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    cursor: move;
+    transition: opacity 0.3s, transform 0.3s;
+}
+.kanban-card.dragging {
+    opacity: 0.5;
+    transform: rotate(2deg);
+}
+
+.kanban-card h4 { color: var(--dark); font-size: 1rem; margin-bottom: 0.5rem; }
+.kanban-card p { font-size: 0.9rem; color: #757575; }
+
+.kanban-board.completed-hidden {
+    grid-template-columns: repeat(2, 1fr);
+}
+.kanban-board.completed-hidden .kanban-column[data-status="completed"] {
+    display: none;
+}
+
+/* ガントチャート */
+.gantt-container {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.gantt-chart {
+    position: relative;
+    border-left: 1px solid #e0e0e0;
+    padding: 1rem 0;
+    min-height: 100px;
+}
+.gantt-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    min-height: 40px; 
+}
+.gantt-label {
+    width: 150px;
+    padding-right: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: right;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.gantt-bar-container {
+    flex: 1;
+    position: relative;
+    height: 100%;
+}
+.gantt-bar {
+    position: absolute;
+    height: 30px;
+    top: 5px;
+    background: var(--secondary);
+    border-radius: 4px;
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8rem;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.gantt-bar.status-completed { background: var(--success); }
+.gantt-bar.status-in-progress { background: var(--secondary); }
+.gantt-bar.status-upcoming { background: var(--warning); opacity: 0.6; }
+
+/* コメントUI (見た目のみ) */
+.comment-thread {
+    margin-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 1.5rem;
+}
+.comment-thread h4 { margin-bottom: 1rem; }
+.comment { display: flex; gap: 1rem; margin-bottom: 1rem; }
+.comment-avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+.comment-body { flex: 1; }
+.comment-body p { margin: 0; }
+.comment-meta { font-size: 0.8rem; color: #757575; }
+.comment-input { display: flex; gap: 1rem; margin-top: 1rem; }
+.comment-input .form-control { flex: 1; }
+
+/* モバイル対応 */
+@media (max-width: 992px) {
+    .sidebar {
+        left: 0;
+        transform: translateX(-100%);
+        width: var(--sidebar-width); 
+    }
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    .sidebar.collapsed {
+        width: var(--sidebar-width);
+    }
+    .sidebar.collapsed .nav-text,
+    .sidebar.collapsed .sidebar-header h2 .nav-text {
+        display: inline-block;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+    .main-content.full-width {
+        margin-left: 0;
+    }
+    
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .header-left {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .header-left h1 {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .auth-buttons {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid, .card-grid, .quick-actions {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-filter {
+        flex-direction: column;
+    }
+    
+    .auth-buttons {
+        flex-direction: column;
+    }
+
+    /* スマホ用モーダル */
+    .modal-content {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+        padding: 1.5rem;
+    }
+    .modal-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .modal-close-icon {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+    }
+
+    /* カンバンボード（モバイル） */
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+    .kanban-board.completed-hidden {
+        grid-template-columns: 1fr;
+    }
+
+    /* データ辞書（モバイル） */
+    .table-responsive {
+        display: none;
+    }
+    .data-card-container {
+        display: block;
+        margin-top: 1.5rem;
+    }
+    
+    .gantt-label {
+        width: 100px;
+        font-size: 0.8rem;
+        white-space: normal; 
+        height: auto;
+    }
+    .gantt-row {
+        height: auto;
+        min-height: 40px;
+    }
+    .phase-card .phase-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    .phase-card .phase-order-controls {
+        margin-left: 0;
+        align-self: flex-end;
+    }
+    .phase-card .phase-meta-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content { padding: 0.5rem; }
+    .dashboard-card { padding: 1rem; }
+    .modal { padding: 0.5rem; }
+    .modal-content { padding: 1rem; }
+    .gantt-label { width: 80px; }
+}
+
+/* アニメーション */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+
+
+/* ==================================== */
+/* 🚀 分析結果 - 準備中画面用スタイル (Maintenance State) */
+/* ==================================== */
+.maintenance-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #757575;
+  background-color: #f8f9fa; /* 薄いグレーの背景 */
+  border-radius: 8px;
+  border: 2px dashed #e0e0e0; /* ダッシュ線で「未完成」感を演出 */
+  margin-top: 1.5rem;
+}
+
+.maintenance-icon {
+  font-size: 4rem;
+  color: #bdc3c7; /* 目立ちすぎないグレー */
+  margin-bottom: 1.5rem;
+}
+
+.maintenance-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2c3e50; /* メインカラー */
+  margin-bottom: 1rem;
+}
+
+.maintenance-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+
+
+/* ==================================== */
+/* 🚀 Devise / 認証画面共通スタイル (V15) */
+/* ==================================== */
+
+/* 画面全体のコンテナ - 認証画面特有の背景 */
+.auth-wrapper-v15 {
+    /* 画面全体に広げる */
+    min-height: 100vh; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 背景色を少しグレーアウト（v15のライトカラー変数） */
+    background-color: var(--light, #ecf0f1); 
+    padding: 2rem 1rem;
+}
+
+/* フォームを囲むカード（ログイン・新規登録など） */
+.auth-card-v15 {
+    background: white;
+    border-radius: 12px;
+    /* v15の特徴である強めの影 */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 5px 10px rgba(0, 0, 0, 0.05);
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 440px; /* 適切な最大幅 */
+    border-top: 5px solid var(--primary, #2c3e50); /* v15を象徴する太めのライン */
+}
+
+/* フォームのタイトル */
+.auth-card-v15 h2 {
+    color: var(--primary, #2c3e50);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid var(--light, #ecf0f1);
+    padding-bottom: 1rem;
+}
+
+/* フォーム部品のスタイル */
+.form-label-v15 {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark, #34495e);
+}
+
+.form-control-v15 {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--dark, #34495e);
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+.form-control-v15:focus {
+    color: var(--dark, #34495e);
+    background-color: #fff;
+    border-color: var(--secondary, #3498db);
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25); /* secondaryカラーでシャドウ */
+}
+
+/* プライマリボタンのv15スタイル */
+.btn-v15-primary {
+    color: #fff;
+    background-color: var(--primary, #2c3e50);
+    border-color: var(--primary, #2c3e50);
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    width: 100%; /* Deviseフォームに合わせて追加 */
+}
+.btn-v15-primary:hover {
+    color: #fff;
+    background-color: #3b5065; /* primaryより少し濃く */
+    border-color: #3b5065;
+}
+
+/* Deviseの共有リンク */
+.devise-links-v15 {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--light, #ecf0f1);
+}
+.devise-links-v15 a {
+    color: var(--secondary, #3498db);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.15s;
+}
+.devise-links-v15 a:hover {
+    color: var(--primary, #2c3e50);
+    text-decoration: underline;
+}
+
+/* エラーメッセージ（_error_messages.html.erb用） */
+.error-box-v15 {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--accent, #e74c3c);
+    background-color: #fcebeb; /* Light red background */
+    color: var(--accent, #e74c3c);
+    border-radius: 8px;
+}
+.error-box-v15 h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.error-box-v15 ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+/* グループ選択画面のカード */
+.group-select-card-v15 {
+    border: 1px solid #dcdde1;
+    border-left: 5px solid var(--primary, #2c3e50);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: box-shadow 0.3s, transform 0.3s;
+    background: #fff;
+    height: 100%;
+}
+.group-select-card-v15:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px);
+}
+
+/* ==================================== */
+/* 🚀 レイアウト調整 (中央揃え用) - (追記分) */
+/* ==================================== */
+
+/* ログイン画面などで使用するコンテナ */
+/* サイドバーがない画面で、コンテンツを画面一杯に広げる */
+.container-fluid-center {
+    flex: 1;
+    width: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 認証画面ラッパーの補正 */
+/* アプリ全体のパディング設定を無視して全画面を使う */
+.auth-wrapper-v15 {
+    width: 100%;     /* 親要素一杯に広げる */
+    min-height: 100vh; /* 高さも画面一杯に */
+    margin: 0;       /* 余白リセット */
+}

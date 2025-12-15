@@ -1,0 +1,70 @@
+<div id="data-dictionary" class="page active" style="display: block;">
+  <div class="header">
+    <div class="header-left">
+      <button class="menu-toggle" aria-label="メニューを開閉" data-action="click->sidebar#toggle"><i class="fas fa-bars"></i></button>
+      <h1>データ辞書</h1>
+    </div>
+  </div>
+  
+  <div class="dashboard-card">
+    <p>分析で使用する変数の定義、データソース、算出方法を一元管理します。</p>
+    
+    <% if policy(@research_group.variables.build).create? %>
+      <%= link_to new_research_group_variable_path(@research_group), 
+          class: "btn btn-primary", style: "margin-top: 1rem;",
+          data: { turbo_frame: "variable_modal_content", action: "click->modal#open" } do %>
+        <i class="fas fa-plus"></i> 変数追加
+      <% end %>
+    <% end %>
+
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>変数名</th>
+            <th>ステータス</th>
+            <th>定義</th>
+            <th>算出方法</th>
+            <th>欠損年</th> 
+            <th>データソース</th>
+            <th>URL</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="data-table-body">
+          <% @variables.each do |variable| %>
+            <tr id="<%= dom_id(variable) %>">
+              <td style="font-weight: bold;"><%= variable.name %></td>
+              <td>
+                <span class="tag <%= variable.status_class %>">
+                  <%= variable.status_label %>
+                </span>
+              </td>
+              <td><%= variable.definition %></td>
+              <td><%= variable.calculation %></td>
+              <td><%= variable.missing_years_note.presence || '-' %></td>
+              <td><%= variable.source %></td>
+              <td><%= link_to "リンク", variable.url, target: "_blank", rel: "noopener noreferrer" if variable.url.present? %></td>
+              <td style="display: flex; gap: 0.5rem;">
+                <% if policy(variable).update? %>
+                  <%= link_to "編集", edit_research_group_variable_path(@research_group, variable), 
+                      class: "btn btn-outline", style: "padding: 0.3rem 0.6rem; font-size: 0.9rem;",
+                      data: { turbo_frame: "variable_modal_content", action: "click->modal#open" } %>
+                <% end %>
+                <% if policy(variable).destroy? %>
+                  <%= link_to "削除", research_group_variable_path(@research_group, variable), data: { turbo_method: :delete, turbo_confirm: "変数「#{variable.name}」を本当に削除しますか？" }, class: "btn btn-outline-danger", style: "padding: 0.3rem 0.6rem; font-size: 0.9rem;" %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+
+          <% if @variables.empty? %>
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 2rem;">まだ変数が登録されていません。</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

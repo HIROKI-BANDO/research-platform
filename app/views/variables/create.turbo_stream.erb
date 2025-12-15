@@ -1,0 +1,20 @@
+<%# 1. モーダルの中身を空にする %>
+<%= turbo_stream.update "variable_modal_content", "" %>
+
+<%# 2. テーブルの先頭に新しい行を追加する %>
+<%= turbo_stream.prepend "data-table-body" do %>
+  <%= render partial: "variables/variable", locals: { variable: @variable } %>
+<% end %>
+
+<%# 3. 🚀 修正: モーダル自体を確実に非表示にする %>
+<%= turbo_stream.after "variable_modal_content" do %>
+  <script>
+    (function() {
+      // application.html.erbの定義に合わせて属性で要素を取得
+      const modal = document.querySelector('[data-modal-target="dialog"]');
+      if (modal) {
+        modal.style.display = "none";
+      }
+    })();
+  </script>
+<% end %>

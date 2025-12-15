@@ -1,0 +1,4 @@
+<%= turbo_stream.remove dom_id(@phase) %>
+<%= turbo_stream.replace "gantt-chart-frame" do %>
+  <turbo-frame id="gantt-chart-frame" src="<%= research_group_phases_path(@research_group) %>" loading="lazy"></turbo-frame>
+<% end %>

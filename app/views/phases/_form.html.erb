@@ -1,0 +1,70 @@
+<%# app/views/phases/_form.html.erb %>
+<%= form_with(model: [@research_group, phase], id: "phase-form") do |f| %>
+  <div data-controller="phase-form">
+    <% if phase.errors.any? %>
+      <div class="alert alert-danger">
+        <ul>
+          <% phase.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :name, "フェーズ名", class: "form-label" %>
+      <%= f.text_field :name, class: "form-control", required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description, "目的", class: "form-label" %>
+      <%= f.text_area :description, class: "form-control", rows: 3 %>
+    </div>
+
+    <div class="form-group" style="display: flex; gap: 1rem;">
+      <div style="flex: 1;">
+        <%= f.label :start_date, "開始日", class: "form-label" %>
+        <%= f.date_field :start_date, class: "form-control" %>
+      </div>
+      <div style="flex: 1;">
+        <%= f.label :end_date, "終了予定日", class: "form-label" %>
+        <%= f.date_field :end_date, class: "form-control" %>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">担当者</label>
+      <div class="multiselect-container">
+        <% @research_group.users.pluck(:username).uniq.each do |user_name| %>
+          <label class="multiselect-option" style="margin-right: 15px;">
+            <%= f.check_box :owners, { multiple: true, checked: phase.owners&.include?(user_name) }, user_name, nil %> <%= user_name %>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">タスク</label>
+      <div id="tasks-container">
+        <%= f.fields_for :tasks do |task_form| %>
+          <%= render "task_fields", f: task_form %>
+        <% end %>
+      </div>
+      
+      <template data-phase-form-target="template">
+        <%= f.fields_for :tasks, Task.new, child_index: 'NEW_RECORD' do |task_form| %>
+          <%= render "task_fields", f: task_form %>
+        <% end %>
+      </template>
+      
+      <button type="button" class="btn btn-outline" data-action="click->phase-form#addTask" style="margin-top: 0.5rem;">
+        <i class="fas fa-plus"></i> 追加
+      </button>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+      <button type="button" class="btn btn-outline" data-action="click->modal#close">キャンセル</button>
+      <%= f.submit "保存", class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,39 @@
+<%# app/views/notes/_form.html.erb %>
+
+<%# turbo:submit-end->turbo-modal#close に変更 %>
+<%= form_with(model: [@research_group, @note], local: true, data: { action: "turbo:submit-end->turbo-modal#close" }) do |form| %>
+
+  <% if form.object.errors.any? %>
+    <div class="error-message" style="display: block;">
+      <h5><%= form.object.errors.count %>件のエラーがあります</h5>
+      <ul>
+        <% form.object.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :title, "タイトル" %>
+    <%= form.text_field :title, class: "form-control", required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :content, "内容" %>
+    <%= form.text_area :content, class: "form-control", rows: 5, required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :tags, "タグ（カンマ区切り）" %>
+    <%= form.text_field :tags, class: "form-control" %>
+  </div>
+
+  <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+    <%= form.submit "保存", class: "btn btn-primary" %>
+    
+    <%# キャンセルボタンも turbo-modal#close に変更 %>
+    <button type="button" class="btn btn-outline" data-action="turbo-modal#close">キャンセル</button>
+  </div>
+
+<% end %>

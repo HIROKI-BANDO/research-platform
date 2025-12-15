@@ -1,0 +1,7 @@
+<%= turbo_stream.append "phases_list", partial: "phase", locals: { phase: @phase } %>
+<%= turbo_stream.replace "gantt-chart-frame" do %>
+  <turbo-frame id="gantt-chart-frame" src="<%= research_group_phases_path(@research_group) %>" loading="lazy"></turbo-frame>
+<% end %>
+<%= turbo_stream.append "phase-modal" do %>
+  <script>document.getElementById('phase-modal').style.display = 'none';</script>
+<% end %>

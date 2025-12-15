@@ -1,0 +1,10 @@
+<%= turbo_stream.replace "task-form-frame" do %>
+  <%= render "form", task: @task, title: "タスク編集" %>
+<% end %>
+
+<!-- JSを実行してモーダルを表示 (modal_controllerのロジックに合わせる) -->
+<%= turbo_stream.append "task-modal" do %>
+  <script>
+    document.getElementById('task-modal').style.display = 'flex';
+  </script>
+<% end %>

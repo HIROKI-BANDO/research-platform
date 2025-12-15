@@ -1,0 +1,88 @@
+<div id="task-management" class="page active" data-controller="modal">
+  
+  <div class="header">
+    <div class="header-left">
+      <button class="menu-toggle" aria-label="メニューを開閉" data-action="click->sidebar#toggleMobile">
+        <i class="fas fa-bars"></i>
+      </button>
+      <h1>タスク管理</h1>
+    </div>
+  </div>
+  
+  <div class="dashboard-card" 
+       data-controller="kanban" 
+       data-kanban-group-id-value="<%= @research_group.id %>">
+    
+    <p>日々のタスク進捗をカンバンボードで管理します。</p>
+    
+    <div class="search-filter">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="task-search" placeholder="タスク名または担当者で検索..." data-action="input->kanban#filter">
+      </div>
+
+      <% if @research_group.phases.any? %>
+        <button class="btn btn-primary" id="add-task-btn" 
+                data-action="click->modal#open"
+                onclick="document.getElementById('task-form').reset(); document.getElementById('modal-title').textContent='タスク追加'; document.getElementById('delete-task-btn').style.display='none';">
+          <i class="fas fa-plus"></i> タスク追加
+        </button>
+      <% else %>
+        <div class="alert alert-warning">
+          <i class="fas fa-exclamation-triangle"></i> タスクを追加するには、先に「研究計画」ページでフェーズを作成してください。
+        </div>
+        <button class="btn btn-primary" disabled style="opacity: 0.6; cursor: not-allowed;">
+          <i class="fas fa-plus"></i> タスク追加
+        </button>
+      <% end %>
+    </div>
+
+    <div class="kanban-board" id="kanban-board">
+      
+      <% { 'not-started' => '未着手', 'in-progress' => '進行中', 'completed' => '完了' }.each do |status, label| %>
+        <div class="kanban-column" data-status="<%= status %>"
+             data-kanban-target="column"
+             data-action="dragover->kanban#dragOver drop->kanban#drop dragenter->kanban#dragEnter dragleave->kanban#dragLeave">
+          
+          <h3>
+            <i class="fas fa-<%= status == 'completed' ? 'check' : (status == 'in-progress' ? 'spinner' : 'list') %>"></i> 
+            <%= label %>
+          </h3>
+          
+          <div class="kanban-cards" id="kanban-<%= status %>">
+            <% tasks = case status
+                       when 'not-started' then @tasks_not_started
+                       when 'in-progress' then @tasks_in_progress
+                       when 'completed' then @tasks_completed
+                       end %>
+            <% tasks.each do |task| %>
+              <%= render "tasks/task_card", task: task, research_group: @research_group %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div id="task-modal" 
+       class="modal" 
+       role="dialog" 
+       aria-modal="true" 
+       data-modal-target="dialog" 
+       data-action="click->modal#closeBackground">
+    
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">タスク情報</h2>
+        <button class="modal-close-icon" aria-label="閉じる" data-action="click->modal#close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <%= turbo_frame_tag "task-form-frame" do %>
+        <%= render "form", task: Task.new, title: "タスク追加" %>
+      <% end %>
+
+    </div>
+  </div>
+</div>

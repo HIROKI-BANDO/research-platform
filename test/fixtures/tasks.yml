@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  phase: one
+  user: one
+  text: MyString
+  status: MyString
+  priority: MyString
+
+two:
+  phase: two
+  user: two
+  text: MyString
+  status: MyString
+  priority: MyString

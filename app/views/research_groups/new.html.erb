@@ -1,0 +1,41 @@
+<div class="auth-wrapper-v15">
+  <div class="auth-card-v15" style="max-width: 500px;">
+    <h2 class="text-center mb-4"><i class="fas fa-plus-circle"></i> 研究グループ作成</h2>
+    <p class="text-muted text-center small mb-4">新しい研究プロジェクトのワークスペースを作成します</p>
+
+    <%= form_with(model: @research_group, local: true) do |f| %>
+      <% if @research_group.errors.any? %>
+        <%# 既存のBootstrap alertをv15スタイルに置き換え %>
+        <div class="error-box-v15"> 
+          <h2 class="mb-0">入力内容に <%= @research_group.errors.count %> 件のエラーがあります。</h2>
+          <ul class="mt-2">
+            <% @research_group.errors.full_messages.each do |msg| %>
+              <li><i class="fas fa-times-circle me-1"></i> <%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= f.label :name, "グループ名", class: "form-label-v15" %>
+        <%= f.text_field :name, class: "form-control-v15", placeholder: "例: 2025年度 マクロ経済分析班", autofocus: true, required: true %>
+      </div>
+
+      <div class="mb-4">
+        <%= f.label :group_password, "グループパスワード（メンバー招待用）", class: "form-label-v15" %>
+        <%= f.password_field :group_password, class: "form-control-v15", placeholder: "半角英数で入力してください", required: true %>
+        <div class="form-text text-muted small mt-1">
+          <i class="fas fa-info-circle"></i> このパスワードを共有することで、他のメンバーがグループに参加できます。
+        </div>
+      </div>
+
+      <div class="d-grid gap-2 mt-4">
+        <%= f.submit "グループを作成して開始", class: "btn-v15-primary" %>
+      </div>
+    <% end %>
+    
+    <div class="text-center mt-3">
+      <%= link_to "マイポータルへ戻る", research_groups_path, class: "text-secondary text-decoration-none small" %>
+    </div>
+  </div>
+</div>

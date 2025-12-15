@@ -1,0 +1,32 @@
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2><i class="fas fa-chart-line"></i> <span class="nav-text">経済学研究</span></h2>
+  </div>
+  <ul class="sidebar-menu" role="navigation">
+    <li>
+      <%= link_to research_group_path(research_group), class: "nav-link #{'active' if controller_name == 'research_groups'}" do %>
+        <i class="fas fa-home"></i> <span class="nav-text">研究ホーム</span>
+      <% end %>
+    </li>
+    <li>
+      <%= link_to research_group_phases_path(research_group), class: "nav-link #{'active' if controller_name == 'phases'}" do %>
+        <i class="fas fa-project-diagram"></i> <span class="nav-text">研究計画</span>
+      <% end %>
+    </li>
+    <li>
+      <%= link_to research_group_tasks_path(research_group), class: "nav-link #{'active' if controller_name == 'tasks'}" do %>
+        <i class="fas fa-tasks"></i> <span class="nav-text">タスク管理</span>
+      <% end %>
+    </li>
+    <li>
+      <%= link_to research_group_variables_path(research_group), class: "nav-link #{'active' if controller_name == 'variables'}" do %>
+        <i class="fas fa-database"></i> <span class="nav-text">データ辞書</span>
+      <% end %>
+    </li>
+    <li>
+      <%= link_to research_group_notes_path(research_group), class: "nav-link #{'active' if controller_name == 'notes'}" do %>
+        <i class="fas fa-book"></i> <span class="nav-text">研究メモ</span>
+      <% end %>
+    </li>
+  </ul>
+</div>

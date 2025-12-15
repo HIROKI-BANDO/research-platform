@@ -1,0 +1,31 @@
+<div class="auth-wrapper-v15">
+  <div class="auth-card-v15">
+    <h2 class="text-center mb-4"><i class="fas fa-lock"></i> パスワード変更</h2>
+
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+      <%= f.hidden_field :reset_password_token %>
+
+      <div class="mb-3">
+        <%= f.label :password, "新しいパスワード", class: 'form-label-v15' %>
+        <% if @minimum_password_length %>
+          <em class="d-block small text-muted mb-1">(<%= @minimum_password_length %> 文字以上)</em>
+        <% end %>
+        <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: 'form-control-v15', required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :password_confirmation, "確認用パスワード", class: 'form-label-v15' %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: 'form-control-v15', required: true %>
+      </div>
+
+      <div class="actions mt-4">
+        <%= f.submit "パスワードを変更", class: 'btn-v15-primary' %>
+      </div>
+    <% end %>
+
+    <div class="text-center">
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</div>

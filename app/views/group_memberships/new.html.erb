@@ -1,0 +1,27 @@
+<div class="auth-wrapper-v15">
+  <div class="auth-card-v15">
+    <h2 class="text-center mb-4"><i class="fas fa-users"></i> 既存のグループに参加</h2>
+    
+    <%= form_with url: group_memberships_path, method: :post, local: true do |form| %>
+      
+      <%# エラーメッセージ表示（必要に応じて追加） %>
+      <%# render "devise/shared/error_messages", resource: @group_membership %>
+
+      <div class="mb-3">
+        <%= form.label :name, 'グループ名', class: 'form-label-v15' %>
+        <%= form.text_field :name, class: 'form-control-v15', required: true %>
+      </div>
+      
+      <div class="mb-4">
+        <%= form.label :group_password, 'グループパスワード', class: 'form-label-v15' %>
+        <%= form.password_field :group_password, class: 'form-control-v15', required: true %>
+      </div>
+      
+      <%= form.submit '参加する', class: 'btn-v15-primary' %>
+    <% end %>
+    
+    <div class="text-center mt-3">
+      <%= link_to "マイポータルへ戻る", research_groups_path, class: "text-secondary text-decoration-none small" %>
+    </div>
+  </div>
+</div>

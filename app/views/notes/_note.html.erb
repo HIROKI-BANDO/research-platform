@@ -1,0 +1,30 @@
+<%# app/views/notes/_note.html.erb %>
+<%# dom_id(note) は "note_123" のような一意のIDを自動生成します %>
+<div class="dashboard-card" id="<%= dom_id(note) %>">
+  <div class="card-header">
+    <h4><%= note.title %></h4>
+    <small>by <%= note.user.username %></small> 
+  </div>
+
+  <%= simple_format(note.content) %>
+
+  <div style="margin-top: 0.5rem;">
+    <% if note.tags.present? %>
+      <span class="tag tag-low"><%= note.tags %></span>
+    <% end %>
+  </div>
+  
+  <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+    <% if policy(note).update? %>
+      <%= link_to "編集", edit_research_group_note_path(note.research_group, note), 
+          class: "btn btn-outline",
+          data: { turbo_frame: "modal" } %>
+    <% end %>
+
+    <% if policy(note).destroy? %>
+      <%= link_to "削除", research_group_note_path(note.research_group, note), 
+          data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" }, 
+          class: "btn btn-outline-danger" %>
+    <% end %>
+  </div>
+</div>

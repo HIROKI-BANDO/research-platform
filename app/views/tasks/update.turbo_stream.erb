@@ -1,0 +1,21 @@
+<!-- 1. 古いカードを削除（JSで該当IDを検索して削除） -->
+<%= turbo_stream.append "kanban-board" do %>
+  <script>
+    (function() {
+      const existingCard = document.querySelector(`.kanban-card[data-task-id='<%= @task.id %>']`);
+      if (existingCard) existingCard.remove();
+    })();
+  </script>
+<% end %>
+
+<!-- 2. 正しいステータスのカラムに新しいカードを追加 -->
+<%= turbo_stream.append "kanban-#{@task.status}" do %>
+  <%= render "tasks/task_card", task: @task, research_group: @research_group %>
+<% end %>
+
+<!-- 3. モーダルを閉じる -->
+<%= turbo_stream.append "task-modal" do %>
+  <script>
+    document.getElementById('task-modal').style.display = 'none';
+  </script>
+<% end %>

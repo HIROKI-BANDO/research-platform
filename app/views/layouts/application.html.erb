@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title>ResearchPlatform</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body data-controller="sidebar modal">
+    <div class="app-container">
+      <% if user_signed_in? && @research_group&.persisted? %>
+        <div class="sidebar" id="sidebar" data-sidebar-target="sidebar">
+          <div class="sidebar-header">
+            <h2><i class="fas fa-chart-line"></i> <span class="nav-text">経済学研究</span></h2>
+          </div>
+          <ul class="sidebar-menu">
+            <li><%= link_to research_group_path(@research_group), class: "nav-link" do %><i class="fas fa-home"></i> <span class="nav-text">研究ホーム</span><% end %></li>
+            <li><%= link_to research_group_phases_path(@research_group), class: "nav-link" do %><i class="fas fa-project-diagram"></i> <span class="nav-text">研究計画</span><% end %></li>
+            <li><%= link_to research_group_tasks_path(@research_group), class: "nav-link" do %><i class="fas fa-tasks"></i> <span class="nav-text">タスク管理</span><% end %></li>
+            <li><%= link_to research_group_variables_path(@research_group), class: "nav-link" do %><i class="fas fa-database"></i> <span class="nav-text">データ辞書</span><% end %></li>
+            <li><%= link_to research_group_notes_path(@research_group), class: "nav-link" do %><i class="fas fa-book"></i> <span class="nav-text">研究メモ</span><% end %></li>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="<%= (user_signed_in? && @research_group&.persisted?) ? 'main-content' : 'container-fluid-center' %>" id="main-content">
+        <div style="width: 100%; max-width: 100%; margin: 0 auto;">
+    <%# 修正: max-width制限を解除し、V15のCSS（.auth-wrapper-v15）に中央揃えを委ねます %>
+          
+          <% if notice %>
+            <div style="padding: 1rem; background-color: #d4edda; color: #155724; margin-bottom: 1rem; border-radius: 6px; border: 1px solid #c3e6cb;">
+              <%= notice %>
+            </div>
+          <% end %>
+          <% if alert %>
+            <div style="padding: 1rem; background-color: #f8d7da; color: #721c24; margin-bottom: 1rem; border-radius: 6px; border: 1px solid #f5c6cb;">
+              <%= alert %>
+            </div>
+          <% end %>
+          
+          <%= yield %>
+        </div>
+      </div>
+    </div>
+    
+    <div id="sidebar-overlay" data-sidebar-target="overlay" data-action="click->sidebar#close" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 999;"></div>
+
+    <%# ▼▼▼ 既存のデータ辞書用  ▼▼▼ %>
+    <div data-modal-target="dialog" 
+         style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000; justify-content: center; align-items: center;"
+         data-action="click->modal#closeBackground">
+      
+      <turbo-frame id="variable_modal_content" style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto;">
+      </turbo-frame>
+    </div>
+
+    <%# ▼▼▼  研究メモ用 (専用コントローラー "turbo-modal" を使用) ▼▼▼ %>
+    <div data-controller="turbo-modal"
+         data-turbo-modal-target="dialog"
+         data-action="turbo:frame-load->turbo-modal#open keyup@window->turbo-modal#closeWithKeyboard"
+         style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 2000; justify-content: center; align-items: center;"
+         data-action="click->turbo-modal#closeBackground">
+      
+      <%# 修正点: turbo-frame から data-action を削除し、親の div に移動しました（上記） %>
+      <%# 理由: turbo-frame自体はサーバーからのレスポンスで上書きされ、イベントリスナーが消えてしまうため %>
+      <turbo-frame id="modal" 
+                   style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto;">
+      </turbo-frame>
+    </div>
+    
+    <%# ▼▼▼ 追加箇所: ダッシュボード詳細モーダル ▼▼▼ %>
+    <div id="detail-modal" class="modal" role="dialog" aria-modal="true" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 3000; justify-content: center; align-items: center;">
+        <div class="modal-content detail-modal-content" style="background: white; padding: 2rem; border-radius: 10px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; position: relative;">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2>詳細情報</h2>
+                <button class="modal-close-icon" aria-label="閉じる" onclick="document.getElementById('detail-modal').style.display='none'" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <div id="detail-modal-content">
+                </div>
+        </div>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<%# app/views/phases/move.turbo_stream.erb %>
+<%# リストの順序を更新 %>
+<%= turbo_stream.update "phases_list" do %>
+  <%= render @research_group.phases.ordered %>
+<% end %>
+
+<%# ガントチャートを再読み込み %>
+<%= turbo_stream.replace "gantt-chart-frame" do %>
+  <turbo-frame id="gantt-chart-frame" src="<%= research_group_phases_path(@research_group) %>" loading="lazy"></turbo-frame>
+<% end %>

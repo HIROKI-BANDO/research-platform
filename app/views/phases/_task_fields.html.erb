@@ -1,0 +1,19 @@
+<%# app/views/phases/_task_fields.html.erb %>
+<div class="checklist-item nested-fields" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem; align-items: center;">
+  <%= f.hidden_field :_destroy, class: "destroy-flag" %>
+  <%= f.hidden_field :user_id, value: f.object.user_id || current_user.id %>
+  <%= f.hidden_field :status, value: f.object.status || 'not-started' %>
+
+  <div style="flex: 1;">
+    <%= f.text_field :text, class: "form-control", placeholder: "タスク名" %>
+  </div>
+  <div style="width: 100px;">
+    <%= f.select :priority, [['高', 'high'], ['中', 'medium'], ['低', 'low']], {}, { class: "form-control" } %>
+  </div>
+  <div style="width: 120px;">
+    <%= f.text_field :assignee, class: "form-control", placeholder: "担当者", value: f.object.assignee || current_user.username %>
+  </div>
+  <button type="button" class="btn btn-outline-danger" data-action="click->phase-form#removeTask">
+    <i class="fas fa-trash"></i>
+  </button>
+</div>

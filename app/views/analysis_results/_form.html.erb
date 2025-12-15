@@ -1,0 +1,43 @@
+
+<%= form_with(model: [@research_group, @analysis_result], local: true) do |form| %>
+
+  <% if form.object.errors.any? %>
+    <div class="error-message" style="display: block;">
+      <h5><%= form.object.errors.count %>件のエラーがあります</h5>
+      <ul>
+        <% form.object.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :title, "タイトル" %>
+    <%= form.text_field :title, class: "form-control", required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :image, "分析結果の画像（スクショ）" %>
+    <%# 【将来追加】ここに form.file_field :image を設置する %>
+    <%# 現在は予算対応のため封印中 %>
+    <input type="text" class="form-control" placeholder="画像アップロード機能は現在準備中です" disabled>
+    <small class="form-text text-muted">画像アップロード機能は Chat 7 で実装されます</small>
+  </div>
+  
+  <div class="form-group">
+    <%= form.label :content, "考察・メモ" %>
+    <%= form.text_area :content, class: "form-control", rows: 5, required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :tags, "タグ（カンマ区切り）" %>
+    <%= form.text_field :tags, class: "form-control" %>
+  </div>
+
+  <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+    <%= form.submit "保存", class: "btn btn-primary" %>
+    <%= link_to "キャンセル", research_group_analysis_results_path(@research_group), class: "btn btn-outline" %>
+  </div>
+
+<% end %>

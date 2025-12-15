@@ -1,0 +1,9 @@
+<%= turbo_stream.append "kanban-board" do %>
+  <script>
+    (function() {
+      const card = document.querySelector(`.kanban-card[data-task-id='<%= @task.id %>']`);
+      if (card) card.remove();
+      document.getElementById('task-modal').style.display = 'none';
+    })();
+  </script>
+<% end %>

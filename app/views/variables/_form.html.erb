@@ -1,0 +1,64 @@
+<%= form_with(model: [@research_group, @variable], local: true) do |form| %>
+
+  <% if form.object.errors.any? %>
+    <div class="error-message" style="display: block;">
+      <h5><%= form.object.errors.count %>件のエラーがあります</h5>
+      <ul>
+        <% form.object.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name, "変数名（英語）" %>
+    <%= form.text_field :name, class: "form-control", required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :status, "ステータス" %>
+    <%= form.select :status, 
+        [
+          ['未着手', 'not_started'],
+          ['収集中', 'collecting'],
+          ['完成(欠損有)', 'completed_missing'],
+          ['完成', 'completed']
+        ], 
+        { include_blank: false }, 
+        { class: "form-control" } 
+    %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :definition, "定義" %>
+    <%= form.text_area :definition, class: "form-control", rows: 3, required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :calculation, "算出方法" %>
+    <%= form.text_area :calculation, class: "form-control", rows: 3 %>
+  </div>
+  
+  <div class="form-group">
+    <%= form.label :missing_years_note, "欠損年メモ (欠損年など)" %>
+    <%= form.text_field :missing_years_note, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :source, "データソース" %>
+    <%= form.text_field :source, class: "form-control", required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :url, "URL" %>
+    <%= form.text_field :url, class: "form-control", placeholder: "https://..." %>
+  </div>
+
+  <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+    <%= form.submit "保存", class: "btn btn-primary" %>
+    
+    <button type="button" class="btn btn-outline" data-action="click->modal#close">キャンセル</button>
+  </div>
+
+<% end %>

@@ -1,0 +1,46 @@
+<div class="auth-wrapper-v15">
+  <div class="auth-card-v15" style="max-width: 500px;">
+    <h2 class="text-center mb-4"><i class="fas fa-user-plus"></i> 新規登録 (Sign up)</h2>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <%# 1. Username %>
+      <div class="mb-3">
+        <%= f.label :username, class: 'form-label-v15' %>
+        <%= f.text_field :username, autofocus: true, autocomplete: "username", class: 'form-control-v15', required: true %>
+      </div>
+
+      <%# 2. Email %>
+      <div class="mb-3">
+        <%= f.label :email, class: 'form-label-v15' %>
+        <%= f.email_field :email, autocomplete: "email", class: 'form-control-v15', required: true %>
+      </div>
+
+      <%# 3. Password %>
+      <div class="mb-3">
+        <%= f.label :password, class: 'form-label-v15' %>
+        <% if @minimum_password_length %>
+          <em class="d-block small text-muted mb-1">(<%= @minimum_password_length %> 文字以上)</em>
+        <% end %>
+        <%= f.password_field :password, autocomplete: "new-password", class: 'form-control-v15', required: true %>
+      </div>
+
+      <%# 4. Password Confirmation %>
+      <div class="mb-4">
+        <%= f.label :password_confirmation, "パスワード(確認)", class: 'form-label-v15' %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: 'form-control-v15', required: true %>
+      </div>
+
+      <%# 5. Submit Button %>
+      <div class="actions">
+        <%= f.submit "Sign up", class: 'btn-v15-primary' %>
+      </div>
+    <% end %>
+
+    <div class="text-center">
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</div>

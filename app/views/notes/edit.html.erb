@@ -1,0 +1,17 @@
+<%# app/views/notes/edit.html.erb %>
+
+<turbo-frame id="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>研究メモ編集</h2>
+      <%# アクション先を turbo-modal#close に変更 %>
+      <button type="button" class="modal-close-icon" data-action="turbo-modal#close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <%= render "form", note: @note %>
+    </div>
+  </div>
+</turbo-frame>

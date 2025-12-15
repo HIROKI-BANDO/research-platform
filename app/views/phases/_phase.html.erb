@@ -1,0 +1,51 @@
+<div class="phase-card" id="<%= dom_id(phase) %>">
+  <div class="phase-header">
+    <h3><%= phase.name %></h3>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="phase-status">順序: <%= phase.order %></div>
+      <div class="phase-order-controls">
+        <%= button_to move_up_research_group_phase_path(phase.research_group, phase), method: :patch, class: "order-btn", disabled: phase.first_in_list? do %>
+          <i class="fas fa-arrow-up"></i>
+        <% end %>
+        <%= button_to move_down_research_group_phase_path(phase.research_group, phase), method: :patch, class: "order-btn", disabled: phase.last_in_list? do %>
+          <i class="fas fa-arrow-down"></i>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  
+  <p><strong>目的:</strong> <%= phase.description %></p>
+  
+  <div class="phase-meta-info">
+    <div><i class="fas fa-users"></i> <%= phase.owners.is_a?(Array) ? phase.owners.join(', ') : phase.owners %></div>
+    <div><i class="fas fa-calendar"></i> <%= phase.start_date %> 〜 <%= phase.end_date %></div>
+  </div>
+  
+  <div class="milestone-list">
+    <h4>進捗チェックリスト</h4>
+    <% if phase.tasks.any? %>
+      <% phase.tasks.each do |task| %>
+        <div class="milestone-item <%= 'completed' if task.completed? %>">
+          <span><%= task.text %> (<%= task.assignee %>)</span>
+          <span class="tag tag-<%= task.priority %>" style="margin-left: auto;"><%= task.priority_i18n %></span>
+        </div>
+      <% end %>
+    <% else %>
+      <p style="color: #999;">タスクはありません</p>
+    <% end %>
+  </div>
+  
+  <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+    <% if policy(phase).update? %>
+      <!-- 編集ボタン: モーダルIDを指定して非同期ロード -->
+      <%= link_to "編集", edit_research_group_phase_path(phase.research_group, phase), 
+          class: "btn btn-outline", 
+          data: { turbo_frame: "phase_modal_content", action: "click->modal#open" } %>
+    <% end %>
+    <% if policy(phase).destroy? %>
+      <%= link_to "削除", research_group_phase_path(phase.research_group, phase), 
+          class: "btn btn-outline-danger", 
+          data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+    <% end %>
+  </div>
+</div>

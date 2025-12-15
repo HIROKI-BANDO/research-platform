@@ -1,0 +1,13 @@
+
+<%= render "shared/sidebar", research_group: @research_group %>
+
+<div class="main-content" id="main-content">
+  <div class="page active">
+    <div class="header">
+      <h1>分析結果編集</h1>
+    </div>
+    <div class="dashboard-card">
+      <%= render "form", analysis_result: @analysis_result %>
+    </div>
+  </div>
+</div>

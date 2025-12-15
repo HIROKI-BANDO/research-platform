@@ -1,0 +1,40 @@
+<%# app/views/analysis_results/index.html.erb %>
+
+<div class="header">
+  <div class="header-left">
+    <button class="menu-toggle" aria-label="メニューを開閉"><i class="fas fa-bars"></i></button>
+    <h1>研究メモ</h1>
+  </div>
+  <%# 検索フォームは機能しないため非表示、または disabled にしても良いですが、今回は隠します %>
+</div>
+
+<div class="dashboard-card">
+  <p>研究に関するメモや気づき、分析結果を共有します。</p>
+
+  <%# ▼▼▼ タブナビゲーション（分析結果を active にする） ▼▼▼ %>
+  <div class="page-tabs">
+      <%= link_to research_group_notes_path(@research_group), class: "page-tab" do %>
+        <i class="fas fa-file-alt"></i> テキストメモ
+      <% end %>
+      <%= link_to research_group_analysis_results_path(@research_group), class: "page-tab active" do %>
+        <i class="fas fa-chart-bar"></i> 分析結果
+      <% end %>
+  </div>
+  
+  <div id="analysis-results" class="tab-content active">
+    
+    <%# ▼▼▼ 準備中メッセージエリア ▼▼▼ %>
+    <div class="maintenance-state">
+      <div class="maintenance-icon">
+        <i class="fas fa-laptop-code"></i>
+      </div>
+      <h3 class="maintenance-title">機能アップデート準備中</h3>
+      <p class="maintenance-text">
+        分析結果（画像付き）の管理機能は、現在クラウドストレージ連携の調整を行っております。<br>
+        今後のアップデートで利用可能になる予定です。<br>
+        テキストベースの記録は「テキストメモ」タブをご利用ください。
+      </p>
+    </div>
+
+  </div>
+</div>

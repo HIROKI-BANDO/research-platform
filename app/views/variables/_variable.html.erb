@@ -1,0 +1,23 @@
+<tr id="<%= dom_id(variable) %>">
+  <td style="font-weight: bold;"><%= variable.name %></td>
+  <td>
+    <span class="tag <%= variable.status_class %>">
+      <%= variable.status_label %>
+    </span>
+  </td>
+  <td><%= variable.definition %></td>
+  <td><%= variable.calculation %></td>
+  <td><%= variable.missing_years_note.presence || '-' %></td>
+  <td><%= variable.source %></td>
+  <td><%= link_to "リンク", variable.url, target: "_blank", rel: "noopener noreferrer" if variable.url.present? %></td>
+  <td style="display: flex; gap: 0.5rem;">
+    <% if policy(variable).update? %>
+      <%= link_to "編集", edit_research_group_variable_path(variable.research_group, variable), 
+          class: "btn btn-outline", style: "padding: 0.3rem 0.6rem; font-size: 0.9rem;",
+          data: { turbo_frame: "variable_modal_content", action: "click->modal#open" } %>
+    <% end %>
+    <% if policy(variable).destroy? %>
+      <%= link_to "削除", research_group_variable_path(variable.research_group, variable), data: { turbo_method: :delete, turbo_confirm: "変数「#{variable.name}」を本当に削除しますか？" }, class: "btn btn-outline-danger", style: "padding: 0.3rem 0.6rem; font-size: 0.9rem;" %>
+    <% end %>
+  </td>
+</tr>

@@ -1,0 +1,52 @@
+<%# app/views/notes/index.html.erb %>
+
+<div class="header">
+  <div class="header-left">
+    <button class="menu-toggle" aria-label="メニューを開閉"><i class="fas fa-bars"></i></button>
+    <h1>研究メモ</h1>
+  </div>
+
+  <%= form_with url: research_group_notes_path(@research_group), method: :get, local: true, class: "search-form" do |f| %>
+    <div class="search-box">
+      <button type="submit" style="background: none; border: none; position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); cursor: pointer; color: #757575;">
+        <i class="fas fa-search"></i>
+      </button>
+      <%= f.text_field :q, value: params[:q], placeholder: "メモのタイトルまたは内容で検索...", style: "padding-left: 2.5rem;" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="dashboard-card">
+  <p>研究に関するメモや気づき、分析結果を共有します。</p>
+
+  <div class="page-tabs">
+      <%= link_to research_group_notes_path(@research_group), class: "page-tab active" do %>
+        <i class="fas fa-file-alt"></i> テキストメモ
+      <% end %>
+      <%= link_to research_group_analysis_results_path(@research_group), class: "page-tab" do %>
+        <i class="fas fa-chart-bar"></i> 分析結果
+      <% end %>
+  </div>
+  
+  <div id="text-notes" class="tab-content active">
+    
+    <% if policy(@research_group.notes.build).create? %>
+      <%= link_to new_research_group_note_path(@research_group), 
+          class: "btn btn-primary", 
+          style: "margin-top: 1rem;",
+          data: { turbo_frame: "modal" } do %>
+        <i class="fas fa-plus"></i> メモ追加
+      <% end %>
+    <% end %>
+
+    <%# ▼▼▼ 修正箇所: ループを削除し、renderで呼び出し。ID "notes_list" を付与 ▼▼▼ %>
+    <div class="card-grid" style="margin-top: 1.5rem;" id="notes_list">
+      <%= render @notes %>
+    </div>
+    
+    <%# ▼▼▼ 修正箇所: ID "no_notes_message" を付与（削除ターゲットにするため） ▼▼▼ %>
+    <% if @notes.empty? %>
+      <p id="no_notes_message">まだメモがありません。</p>
+    <% end %>
+  </div>
+</div>

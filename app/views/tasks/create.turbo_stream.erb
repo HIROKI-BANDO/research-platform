@@ -1,0 +1,10 @@
+<%= turbo_stream.append "kanban-not-started" do %>
+  <%= render "tasks/task_card", task: @task, research_group: @research_group %>
+<% end %>
+
+<%= turbo_stream.append "task-modal" do %>
+  <script>
+    document.getElementById('task-modal').style.display = 'none';
+    document.getElementById('task-form').reset();
+  </script>
+<% end %>
