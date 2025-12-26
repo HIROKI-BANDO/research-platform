@@ -66,5 +66,44 @@
         </tbody>
       </table>
     </div>
+
+    <div class="data-card-container">
+    <% @variables.each do |variable| %>
+      <div class="data-card" style="background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 1rem; border-left: 4px solid var(--secondary);">
+        <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><%= variable.name %></h4>
+        <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>定義:</strong> <%= variable.definition %></p>
+        
+        <div class="data-card-meta" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0.8rem 0; font-size: 0.9rem;">
+          <span><strong>ソース:</strong> <%= variable.source %></span>
+          <span class="tag <%= variable.status_class %>">
+            <%= variable.status_label %>
+          </span>
+        </div>
+
+        <% if variable.url.present? %>
+          <p style="font-size: 0.9rem;"><strong>URL:</strong> <%= link_to "リンク", variable.url, target: "_blank", rel: "noopener noreferrer" %></p>
+        <% end %>
+
+        <div class="data-card-actions" style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <% if policy(variable).update? %>
+            <%= link_to "編集", edit_research_group_variable_path(@research_group, variable), 
+                class: "btn btn-outline", 
+                style: "padding: 0.3rem 0.6rem; font-size: 0.8rem;",
+                data: { turbo_frame: "variable_modal_content", action: "click->modal#open" } %>
+          <% end %>
+          <% if policy(variable).destroy? %>
+            <%= link_to "削除", research_group_variable_path(@research_group, variable), 
+                data: { turbo_method: :delete, turbo_confirm: "変数「#{variable.name}」を本当に削除しますか？" }, 
+                class: "btn btn-outline-danger", 
+                style: "padding: 0.3rem 0.6rem; font-size: 0.8rem;" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @variables.empty? %>
+      <p class="text-center text-muted py-3">変数がまだ登録されていません。</p>
+    <% end %>
+  </div>
   </div>
 </div>
